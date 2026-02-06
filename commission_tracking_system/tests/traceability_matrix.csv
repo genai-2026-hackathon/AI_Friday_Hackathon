@@ -1,0 +1,51 @@
+Requirement_ID,Requirement_Description,Test_Case_ID,Test_Case_Name,Status
+REQ_001,System shall provide login screen for administrators and agents,TC_001,Admin Login Success,Implemented
+REQ_001,System shall provide login screen for administrators and agents,TC_002,Agent Login Success,Implemented
+REQ_001,System shall provide login screen for administrators and agents,TC_003,Invalid Login,Implemented
+REQ_001,System shall provide login screen for administrators and agents,TC_004,Logout,Implemented
+REQ_002,System shall allow adding and managing agent profiles with region and targets,TC_005,Create Agent Success,Implemented
+REQ_002,System shall allow adding and managing agent profiles with region and targets,TC_006,Create Agent Duplicate Username,Implemented
+REQ_002,System shall allow adding and managing agent profiles with region and targets,TC_007,View All Agents,Implemented
+REQ_002,System shall allow adding and managing agent profiles with region and targets,TC_008,Update Agent,Implemented
+REQ_003,System shall record every policy sold and link to respective agent,TC_009,Create Policy Success,Implemented
+REQ_003,System shall record every policy sold and link to respective agent,TC_010,Create Policy Invalid Data,Implemented
+REQ_003,System shall record every policy sold and link to respective agent,TC_011,View Policies,Implemented
+REQ_003,System shall record every policy sold and link to respective agent,TC_012,Agent Filter,Implemented
+REQ_004,System shall implement Rule Engine for Commission calculations,TC_013,Create Rule Success,Implemented
+REQ_004,System shall implement Rule Engine for Commission calculations,TC_014,View Rules,Implemented
+REQ_004,System shall implement Rule Engine for Commission calculations,TC_015,Update Rule,Implemented
+REQ_004,System shall implement Rule Engine for Commission calculations,TC_016,Deactivate Rule,Implemented
+REQ_005,Commission calculation must follow predefined rules for policy type premium and tenure,TC_017,Auto Calculation,Implemented
+REQ_005,Commission calculation must follow predefined rules for policy type premium and tenure,TC_018,Tenure Multiplier 5+ Years,Implemented
+REQ_005,Commission calculation must follow predefined rules for policy type premium and tenure,TC_019,Tenure Multiplier 3-5 Years,Implemented
+REQ_005,Commission calculation must follow predefined rules for policy type premium and tenure,TC_020,Tenure Multiplier 1-3 Years,Implemented
+REQ_005,Commission calculation must follow predefined rules for policy type premium and tenure,TC_021,Tenure Multiplier < 1 Year,Implemented
+REQ_005,Commission calculation must follow predefined rules for policy type premium and tenure,TC_022,Rule Matching Premium,Implemented
+REQ_005,Commission calculation must follow predefined rules for policy type premium and tenure,TC_023,Default Rule,Implemented
+REQ_006,Agents shall have access to dashboard showing KPIs and commission earned,TC_024,Agent Dashboard Metrics,Implemented
+REQ_006,Agents shall have access to dashboard showing KPIs and commission earned,TC_025,Target Achievement,Implemented
+REQ_007,Administrators shall have access to system-wide dashboard,TC_026,Admin Dashboard Metrics,Implemented
+REQ_007,Administrators shall have access to system-wide dashboard,TC_027,Top Performers,Implemented
+REQ_007,Administrators shall have access to system-wide dashboard,TC_028,Policy Distribution,Implemented
+REQ_008,Data export functionality shall be available for audits,TC_029,Export Commissions Excel,Implemented
+REQ_008,Data export functionality shall be available for audits,TC_030,Export Commissions CSV,Implemented
+REQ_008,Data export functionality shall be available for audits,TC_031,Export Policies Excel,Implemented
+REQ_008,Data export functionality shall be available for audits,TC_032,Export Policies CSV,Implemented
+REQ_008,Data export functionality shall be available for audits,TC_033,Export Agents (Admin),Implemented
+REQ_008,Data export functionality shall be available for audits,TC_034,Agent Filter in Export,Implemented
+REQ_009,System shall implement role-based access control,TC_035,Admin Only Pages,Implemented
+REQ_009,System shall implement role-based access control,TC_036,Login Required,Implemented
+REQ_009,System shall implement role-based access control,TC_039,Unauthorized Access,Implemented
+REQ_010,System shall maintain audit logs for all critical operations,TC_046,Login Audit,Implemented
+REQ_010,System shall maintain audit logs for all critical operations,TC_047,Agent Creation Audit,Implemented
+REQ_010,System shall maintain audit logs for all critical operations,TC_048,Commission Payment Audit,Implemented
+REQ_011,System shall use RDBMS for data storage,TC_040,Data Persistence,Implemented
+REQ_012,System shall validate all input data,TC_043,Email Format,Implemented
+REQ_012,System shall validate all input data,TC_044,Phone Number,Implemented
+REQ_012,System shall validate all input data,TC_045,Required Fields,Implemented
+REQ_013,System shall handle edge cases gracefully,TC_049,Zero Premium,Implemented
+REQ_013,System shall handle edge cases gracefully,TC_050,Very Large Premium,Implemented
+REQ_014,System shall provide good performance,TC_041,Dashboard Load Time,Implemented
+REQ_014,System shall provide good performance,TC_042,Bulk Policy Creation,Implemented
+REQ_015,System shall provide secure API with JWT authentication,TC_037,Health Check,Implemented
+REQ_015,System shall provide secure API with JWT authentication,TC_038,Authentication Token,Implemented

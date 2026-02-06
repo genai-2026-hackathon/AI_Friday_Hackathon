@@ -1,0 +1,93 @@
+# Admin-only export
+if st.session_state.user_role == "admin":
+    st.markdown("---")
+    st.markdown("### 📝 Audit Logs (Admin Only)")
+
+    format_audit = st.radio(
+        "Export Format",
+        options=["excel", "csv"],
+        format_func=lambda x: x.upper(),
+        key="audit_format",
+        horizontal=True
+    )
+
+    limit = st.number_input("Limit logs", min_value=10, max_value=1000, value=100, step=10)
+
+    if st.button("📥 Download Audit Logs", use_container_width=False):
+        try:
+            response = requests.get(
+                f"{API_BASE_URL}/api/audit-logs",
+                headers=get_headers(),
+                params={"limit": limit}
+            )
+
+            if response.status_code == 200:
+                # Convert JSON logs to file content
+                logs = response.json()
+
+                if format_audit == "excel":
+                    import pandas as pd
+                    df = pd.DataFrame(logs)
+                    file_content = df.to_excel(index=False, engine="openpyxl")
+                    mime_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                    filename = "audit_logs.xlsx"
+                else:
+                    import pandas as pd
+                    df = pd.DataFrame(logs)
+                    file_content = df.to_csv(index=False).encode("utf-8")
+                    mime_type = "text/csv"
+                    filename = "audit_logs.csv"
+
+                st.download_button(
+                    label=f"💾 Save {filename}",
+                    data=file_content,
+                    file_name=filename,
+                    mime=mime_type
+                )
+                st.success("✅ Audit logs ready for download!")
+            else:
+                st.error("Failed to fetch audit logs")
+        except Exception as e:
+            st.error(f"Error: {str(e)}")
+
+
+---------------------------------------
+@app.get("/api/audit-logs", tags=["Audit"])
+async def get_audit_logs(
+   format: str = "excel",
+    limit: int = 1000,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(auth.require_admin)
+):
+    """Export audit logs to Excel or CSV (Admin only)"""
+    logs = crud.get_audit_logs(db, limit=limit)
+
+    # Prepare data for export
+    data = []
+    for log in logs:
+        data.append({
+            "Log ID": log.id,
+            "User ID": log.user_id,
+            "Action": log.action,
+            "Entity Type": log.entity_type or "",
+            "Entity ID": log.entity_id or "",
+            "Details": log.details or "",
+            "IP Address": log.ip_address or "",
+            "Timestamp": log.timestamp.strftime("%Y-%m-%d %H:%M:%S") if log.timestamp else ""
+        })
+
+
+    if format == "excel":
+        content = export_to_excel(data, "audit_logs.xlsx")
+        return Response(
+            content=content,
+            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            headers={"Content-Disposition": "attachment; filename=audit_logs.xlsx"}
+        )
+    else:
+        content = export_to_csv(data)
+        return Response(
+            content=content,
+            media_type="text/csv",
+            headers={"Content-Disposition": "attachment; filename=audit_logs.csv"}
+        )
