@@ -1,0 +1,115 @@
+Test_ID,Module,Test_Case_Name,Description,Prerequisites,Test_Steps,Expected_Result,Actual_Result,Status,Priority,Test_Type
+TC_001,Authentication,Admin Login Success,Verify admin can login with valid credentials,Backend and frontend running,"1. Navigate to login page
+2. Enter username: admin
+3. Enter password: admin123
+4. Click Login button",User is logged in and redirected to home page with admin role,,Pass,High,Functional
+TC_002,Authentication,Agent Login Success,Verify agent can login with valid credentials,Agent account created,"1. Navigate to login page
+2. Enter valid agent username
+3. Enter valid agent password
+4. Click Login button",User is logged in and redirected to home page with agent role,,Pass,High,Functional
+TC_003,Authentication,Invalid Login,Verify login fails with invalid credentials,Backend running,"1. Navigate to login page
+2. Enter invalid username
+3. Enter invalid password
+4. Click Login button",Error message displayed: 'Invalid username or password',,Pass,High,Functional
+TC_004,Authentication,Logout,Verify user can logout successfully,User logged in,"1. Click Logout button in sidebar",User is logged out and redirected to login page,,Pass,Medium,Functional
+TC_005,Agent Management,Create Agent Success,Verify admin can create new agent,Admin logged in,"1. Navigate to Agent Management
+2. Click Add New Agent tab
+3. Fill all required fields
+4. Click Create Agent button",Agent created successfully with auto-calculated commission rules,,Pass,High,Functional
+TC_006,Agent Management,Create Agent Duplicate Username,Verify system prevents duplicate usernames,Admin logged in and agent exists,"1. Navigate to Agent Management
+2. Try to create agent with existing username",Error message: 'Username already registered',,Pass,High,Functional
+TC_007,Agent Management,View All Agents,Verify admin can view all agents,Admin logged in and agents exist,"1. Navigate to Agent Management
+2. Click View Agents tab",List of all agents displayed with complete details,,Pass,Medium,Functional
+TC_008,Agent Management,Update Agent,Verify admin can update agent details,Admin logged in and agent exists,"1. Navigate to Agent Management
+2. Select agent to edit
+3. Modify targets and details
+4. Click Update Agent button",Agent details updated successfully,,Pass,High,Functional
+TC_009,Policy Management,Create Policy Success,Verify user can create new policy,User logged in,"1. Navigate to Policy Management
+2. Click Add New Policy tab
+3. Fill all required fields
+4. Click Create Policy button",Policy created and commission auto-calculated,,Pass,Critical,Functional
+TC_010,Policy Management,Create Policy Invalid Data,Verify validation for negative premium,User logged in,"1. Navigate to Policy Management
+2. Enter negative premium amount
+3. Try to submit",Error message displayed for invalid input,,Pass,High,Functional
+TC_011,Policy Management,View Policies,Verify user can view all policies,User logged in and policies exist,"1. Navigate to Policy Management
+2. Click View Policies tab",List of policies displayed with details,,Pass,Medium,Functional
+TC_012,Policy Management,Agent Filter,Verify agent can only see their policies,Agent logged in,"1. Navigate to Policy Management",Only policies created by the agent are displayed,,Pass,High,Security
+TC_013,Commission Rules,Create Rule Success,Verify admin can create commission rule,Admin logged in,"1. Navigate to Commission Rules
+2. Click Add New Rule tab
+3. Fill all fields
+4. Click Create Rule button",Commission rule created successfully,,Pass,Critical,Functional
+TC_014,Commission Rules,View Rules,Verify admin can view all rules,Admin logged in and rules exist,"1. Navigate to Commission Rules
+2. Click View Rules tab",List of all commission rules displayed,,Pass,Medium,Functional
+TC_015,Commission Rules,Update Rule,Verify admin can update commission rule,Admin logged in and rule exists,"1. Navigate to Commission Rules
+2. Select rule to edit
+3. Modify rule parameters
+4. Click Update Rule button",Commission rule updated successfully,,Pass,High,Functional
+TC_016,Commission Rules,Deactivate Rule,Verify admin can deactivate a rule,Admin logged in and active rule exists,"1. Navigate to Commission Rules
+2. Select active rule
+3. Uncheck 'Is Active'
+4. Click Update Rule button",Rule deactivated and not used in new calculations,,Pass,High,Functional
+TC_017,Commission Calculation,Auto Calculation,Verify commission is auto-calculated on policy creation,User logged in,"1. Create a new policy
+2. Verify commission record created",Commission calculated based on matching rule and tenure,,Pass,Critical,Functional
+TC_018,Commission Calculation,Tenure Multiplier 5+ Years,Verify 1.2x multiplier for 60+ months tenure,User logged in,"1. Create policy with tenure >= 60 months
+2. Check commission calculation",Commission multiplied by 1.2,,Pass,High,Functional
+TC_019,Commission Calculation,Tenure Multiplier 3-5 Years,Verify 1.1x multiplier for 36-59 months tenure,User logged in,"1. Create policy with tenure 36-59 months
+2. Check commission calculation",Commission multiplied by 1.1,,Pass,High,Functional
+TC_020,Commission Calculation,Tenure Multiplier 1-3 Years,Verify 1.0x multiplier for 12-35 months tenure,User logged in,"1. Create policy with tenure 12-35 months
+2. Check commission calculation",Commission multiplied by 1.0,,Pass,High,Functional
+TC_021,Commission Calculation,Tenure Multiplier < 1 Year,Verify 0.95x multiplier for < 12 months tenure,User logged in,"1. Create policy with tenure < 12 months
+2. Check commission calculation",Commission multiplied by 0.95,,Pass,High,Functional
+TC_022,Commission Calculation,Rule Matching Premium,Verify correct rule selected by premium range,Admin logged in with multiple rules,"1. Create policies with different premiums
+2. Verify correct rules applied",Rules matched based on premium ranges,,Pass,High,Functional
+TC_023,Commission Calculation,Default Rule,Verify default 5% commission when no rule matches,Admin logged in,"1. Create policy with no matching rule
+2. Check commission",5% of premium with tenure multiplier applied,,Pass,Medium,Functional
+TC_024,Dashboard,Agent Dashboard Metrics,Verify agent dashboard shows correct metrics,Agent logged in with policies,"1. Navigate to Agent Dashboard",All metrics displayed correctly (policies count commission totals targets),,Pass,High,Functional
+TC_025,Dashboard,Target Achievement,Verify target achievement percentage calculation,Agent logged in with sales and targets,"1. Navigate to Agent Dashboard
+2. Check target achievement",Percentage = (Monthly Sales / Monthly Target) × 100,,Pass,High,Functional
+TC_026,Dashboard,Admin Dashboard Metrics,Verify admin dashboard shows system-wide metrics,Admin logged in with system data,"1. Navigate to Admin Dashboard",All system metrics displayed correctly,,Pass,High,Functional
+TC_027,Dashboard,Top Performers,Verify top performing agents ranking,Admin logged in with agent data,"1. Navigate to Admin Dashboard
+2. Check top performers section",Agents ranked by total commission earned,,Pass,Medium,Functional
+TC_028,Dashboard,Policy Distribution,Verify policy distribution by type chart,Admin logged in with policies,"1. Navigate to Admin Dashboard
+2. Check policy distribution",Chart shows correct count per policy type,,Pass,Medium,Functional
+TC_029,Reports,Export Commissions Excel,Verify commission export to Excel,User logged in with commissions,"1. Navigate to Reports
+2. Select Excel format
+3. Click Download Commissions Report",Excel file downloaded with all commission data,,Pass,High,Functional
+TC_030,Reports,Export Commissions CSV,Verify commission export to CSV,User logged in with commissions,"1. Navigate to Reports
+2. Select CSV format
+3. Click Download Commissions Report",CSV file downloaded with all commission data,,Pass,High,Functional
+TC_031,Reports,Export Policies Excel,Verify policy export to Excel,User logged in with policies,"1. Navigate to Reports
+2. Select Excel format
+3. Click Download Policies Report",Excel file downloaded with all policy data,,Pass,High,Functional
+TC_032,Reports,Export Policies CSV,Verify policy export to CSV,User logged in with policies,"1. Navigate to Reports
+2. Select CSV format
+3. Click Download Policies Report",CSV file downloaded with all policy data,,Pass,High,Functional
+TC_033,Reports,Export Agents (Admin),Verify agent export by admin,Admin logged in,"1. Navigate to Reports
+2. Click Download Agents Report",File downloaded with all agent data,,Pass,Medium,Functional
+TC_034,Reports,Agent Filter in Export,Verify filtering works in export,User logged in,"1. Navigate to Reports
+2. Select specific agent filter
+3. Download report",Only selected agent's data included in export,,Pass,Medium,Functional
+TC_035,Authorization,Admin Only Pages,Verify agents cannot access admin pages,Agent logged in,"1. Try to access Admin Dashboard
+2. Try to access Agent Management",Error message: 'You don't have permission to access this page',,Pass,Critical,Security
+TC_036,Authorization,Login Required,Verify login required for all pages,User not logged in,"1. Try to access any page without login",Redirected to login page with warning message,,Pass,Critical,Security
+TC_037,API,Health Check,Verify API health check endpoint,API running,1. Access root endpoint /,Returns status: healthy with version info,,Pass,Low,Functional
+TC_038,API,Authentication Token,Verify JWT token generation on login,Valid credentials,"1. Login via API
+2. Check response",JWT token returned with user info,,Pass,High,Functional
+TC_039,API,Unauthorized Access,Verify API rejects requests without valid token,API running,"1. Make API request without token",401 Unauthorized error,,Pass,Critical,Security
+TC_040,Database,Data Persistence,Verify data persists across sessions,Data created,"1. Create agent/policy
+2. Restart application
+3. Check data",Data remains intact after restart,,Pass,High,Functional
+TC_041,Performance,Dashboard Load Time,Verify dashboard loads within acceptable time,User logged in with data,"1. Navigate to Dashboard
+2. Measure load time",Dashboard loads in < 3 seconds,,Pass,Medium,Performance
+TC_042,Performance,Bulk Policy Creation,Verify system handles multiple policies,Admin logged in,"1. Create 100 policies
+2. Check system response",All policies created commission calculated no errors,,Pass,Medium,Performance
+TC_043,Validation,Email Format,Verify email validation,User creating agent/policy,"1. Enter invalid email format
+2. Try to submit",Error message for invalid email,,Pass,Medium,Functional
+TC_044,Validation,Phone Number,Verify phone number accepts valid formats,User entering phone,"1. Enter various phone formats
+2. Submit",Accepts +91 format and 10-digit numbers,,Pass,Low,Functional
+TC_045,Validation,Required Fields,Verify required field validation,User submitting form,"1. Leave required fields empty
+2. Try to submit",Error message for required fields,,Pass,High,Functional
+TC_046,Audit,Login Audit,Verify login events are logged,User login,1. Login as any user,Audit log entry created for login event,,Pass,Medium,Functional
+TC_047,Audit,Agent Creation Audit,Verify agent creation is logged,Admin creates agent,1. Create new agent,Audit log entry created with agent details,,Pass,Medium,Functional
+TC_048,Audit,Commission Payment Audit,Verify payment events are logged,Admin pays commission,1. Mark commissions as paid,Audit log entry created with payment reference,,Pass,Medium,Functional
+TC_049,Edge Cases,Zero Premium,Verify handling of zero premium,User creating policy,"1. Try to create policy with 0 premium",Error message or warning,,Pass,High,Functional
+TC_050,Edge Cases,Very Large Premium,Verify handling of large premium amounts,User creating policy,"1. Create policy with premium > 10000000
+2. Check commission calculation",Correct calculation without overflow,,Pass,Medium,Functional
